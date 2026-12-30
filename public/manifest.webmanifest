@@ -1,0 +1,19 @@
+{
+  "name": "Medora Pharmacy — In-store Ordering",
+  "short_name": "Medora",
+  "description": "Scan the QR, pick products on your phone, place an in-store order and collect at the counter.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6FAF8",
+  "theme_color": "#0B4B3F",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
