@@ -66,7 +66,7 @@ Set per store by the owner. The legacy `ADMIN_KEY` is no longer used in multi-st
 ## Backend / demo mode
 
 - API routes live in `api/` (Vercel serverless functions + Supabase: tables `stores`, `products`, `cart_items`, `orders`, `order_items`, `settings`).
-- When the backend is not reachable (or the products table is empty), the app runs in **demo mode**. Products, cart, orders and settings are saved in the browser's localStorage, so the full customer + admin + owner flow works locally. Demo owner passcode: `super123`. Demo store passcode: `admin123`.
+- When the backend is not reachable (or the products table is empty), the app runs in **demo mode**. Products, cart, orders and settings are saved in the browser's localStorage, so the full customer + admin + owner flow works locally. Demo owner passcode: `super123`. Demo stores: Brew & Bloom Cafe (`/brew-bloom-cafe`, passcode `admin123`) and Spice Route Restaurant (`/spice-route-restaurant`, passcode `admin456`). Demo data is for cafe and restaurant (food) only.
 - **Database upgrade:** run `supabase/upgrade.sql` once in the Supabase SQL Editor to add the `stores` table, `store_id` on products/cart_items/orders/settings, and `stock_qty` on products plus `coupon_code`, `pickup_otp`, `prescription_image`, `risk_flag`, `points_earned`, `points_used`, `whatsapp_sent_at` on orders. Until then the API keeps working on the old schema and skips those extra fields.
 
 ## Install as an app (PWA)

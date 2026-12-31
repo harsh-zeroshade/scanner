@@ -80,7 +80,7 @@ export default function AdminSettings({
         <div className="mt-4 space-y-3">
           <label className="block">
             <span className="mb-1 block text-[10.5px] font-bold text-[#7C948D]">Store name *</span>
-            <input value={form.store_name} onChange={(e) => setForm((f) => ({ ...f, store_name: e.target.value }))} placeholder="Medora Pharmacy" className={inputClass} />
+            <input value={form.store_name} onChange={(e) => setForm((f) => ({ ...f, store_name: e.target.value }))} placeholder="Store name" className={inputClass} />
           </label>
           <label className="block">
             <span className="mb-1 block text-[10.5px] font-bold text-[#7C948D]">Tagline</span>

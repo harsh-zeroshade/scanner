@@ -14,7 +14,7 @@ import { STATUS_META, STATUS_STEPS } from '../lib/status';
 export default function OrderStatus() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { orders, settings, demoMode, addToCart, path, actionError, setActionError } = useShop();
+  const { orders, settings, store, demoMode, addToCart, path, actionError, setActionError } = useShop();
   const [copied, setCopied] = useState(false);
   const [reordering, setReordering] = useState(false);
 
@@ -38,7 +38,7 @@ export default function OrderStatus() {
     );
   }
 
-  const storeName = settings?.store_name || 'Medora Pharmacy';
+  const storeName = settings?.store_name || store?.name || 'Store';
   const stepIndex   = Math.max(0, STATUS_STEPS.findIndex((s) => s.key === order.status));
   const meta        = STATUS_META[order.status] ?? STATUS_META.placed;
   const isReady     = order.status === 'out_for_delivery';

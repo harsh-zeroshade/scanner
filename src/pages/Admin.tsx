@@ -160,7 +160,7 @@ export default function Admin() {
     setLoginError('');
   };
 
-  const storeName = settings?.store_name || adminStore?.name || 'Medora Pharmacy';
+  const storeName = settings?.store_name || adminStore?.name || 'Store';
   const brand = settings?.theme_color || defaultBrandColor(adminStore?.business_type);
   useEffect(() => {
     const root = document.documentElement;
@@ -211,7 +211,7 @@ export default function Admin() {
           )}
           {demoMode && (
             <p className="mt-3 rounded-xl bg-[#F6F3EC] px-3 py-2 text-[10.5px] font-semibold text-[#6B5A33]">
-              Demo store: Medora Pharmacy. Passcode <b className="tracking-wider">admin123</b>.
+              Demo stores: Cafe <b className="tracking-wider">admin123</b> · Food <b className="tracking-wider">admin456</b>
             </p>
           )}
           <button

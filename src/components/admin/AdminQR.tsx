@@ -4,7 +4,7 @@ import * as QRCode from 'qrcode';
 import type { Settings } from '../../lib/types';
 
 export default function AdminQR({ settings, storeSlug }: { settings: Settings | null; storeSlug?: string }) {
-  const storeName = settings?.store_name || 'Medora Pharmacy';
+  const storeName = settings?.store_name || 'Store';
   const tagline = settings?.tagline || 'Scan. Pick. Collect at the counter.';
 
   const defaultUrl = useMemo(() => {

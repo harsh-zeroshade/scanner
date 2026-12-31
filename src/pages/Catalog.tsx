@@ -73,7 +73,7 @@ export default function Catalog() {
               <div>
                 <div className="text-[10.5px] font-semibold text-white/70">Pickup store</div>
                 <div className="text-[13.5px] font-extrabold text-white">
-                  {settings?.store_name || 'Medora Pharmacy'}
+                  {settings?.store_name || store?.name || 'Store'}
                 </div>
               </div>
             </div>

@@ -3,7 +3,7 @@
 // together in the same browser. Each store has its own data. The default store
 // (id 1) keeps the original keys so older demo data still loads.
 
-import { DUMMY_PRODUCTS } from './dummyProducts';
+import { demoProductsFor } from './dummyProducts';
 import type { CartItem, CustomerProfile, Order, Product, Settings, Store } from './types';
 
 const LEGACY_KEYS = {
@@ -15,7 +15,8 @@ const LEGACY_KEYS = {
 
 type DataKind = keyof typeof LEGACY_KEYS;
 
-const STORES_KEY = 'medora_demo_stores_v1';
+const STORES_KEY = 'medora_demo_stores_v2';
+const OLD_STORES_KEY = 'medora_demo_stores_v1';
 const PROFILE_KEY = 'medora_customer_profile_v1';
 
 export const DEFAULT_STORE_ID = 1;
@@ -27,7 +28,7 @@ function keyFor(storeId: number, kind: DataKind): string {
 
 export const DEFAULT_SETTINGS: Settings = {
   id: 1,
-  store_name: 'Medora Pharmacy',
+  store_name: 'Brew & Bloom Cafe',
   whatsapp_number: '',
   delivery_fee: 0,
   free_delivery_over: 0,
@@ -55,18 +56,37 @@ function write(key: string, value: unknown) {
 
 // ── Stores (super admin data) ────────────────────────────────────────────────
 
+// Remove old pharmacy demo data once, so the new cafe and restaurant demo shows up.
+function clearOldDemoData() {
+  try {
+    localStorage.removeItem(OLD_STORES_KEY);
+    (Object.keys(LEGACY_KEYS) as DataKind[]).forEach((kind) => localStorage.removeItem(LEGACY_KEYS[kind]));
+    const keep: string[] = [];
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const k = localStorage.key(i);
+      if (k && /^medora_demo_store_\d+_/.test(k)) keep.push(k);
+    }
+    keep.forEach((k) => localStorage.removeItem(k));
+  } catch {
+    /* ignore */
+  }
+}
+
+// Demo data is for cafe and restaurant (food) only.
 export function ensureDemoStores(): Store[] {
   const stored = read<Store[] | null>(STORES_KEY, null);
   if (Array.isArray(stored) && stored.length > 0) return stored;
+  clearOldDemoData();
   const now = new Date();
+  const expires = new Date(now.getTime() + 365 * 86400000).toISOString();
   const seeded: Store[] = [
     {
       id: DEFAULT_STORE_ID,
-      slug: 'medora-pharmacy',
-      name: 'Medora Pharmacy',
-      business_type: 'pharmacy',
+      slug: 'brew-bloom-cafe',
+      name: 'Brew & Bloom Cafe',
+      business_type: 'cafe',
       passcode: 'admin123',
-      owner_name: 'Store owner',
+      owner_name: 'Cafe owner',
       phone: '',
       plan: 'pro',
       plan_label: 'Pro · 365 days',
@@ -74,9 +94,27 @@ export function ensureDemoStores(): Store[] {
       paid_total: 1999,
       status: 'active',
       started_at: now.toISOString(),
-      expires_at: new Date(now.getTime() + 365 * 86400000).toISOString(),
-      notes: 'Default demo store',
+      expires_at: expires,
+      notes: 'Demo cafe store',
       created_at: now.toISOString(),
+    },
+    {
+      id: 2,
+      slug: 'spice-route-restaurant',
+      name: 'Spice Route Restaurant',
+      business_type: 'restaurant',
+      passcode: 'admin456',
+      owner_name: 'Restaurant owner',
+      phone: '',
+      plan: 'pro',
+      plan_label: 'Pro · 365 days',
+      price: 1999,
+      paid_total: 1999,
+      status: 'active',
+      started_at: now.toISOString(),
+      expires_at: expires,
+      notes: 'Demo restaurant store',
+      created_at: new Date(now.getTime() - 1000).toISOString(),
     },
   ];
   write(STORES_KEY, seeded);
@@ -107,7 +145,8 @@ export function deleteStoreData(storeId: number) {
 export function loadProducts(storeId = DEFAULT_STORE_ID): Product[] {
   const stored = read<Product[] | null>(keyFor(storeId, 'products'), null);
   if (Array.isArray(stored)) return stored;
-  return storeId === DEFAULT_STORE_ID ? DUMMY_PRODUCTS : [];
+  const store = loadStores().find((s) => s.id === storeId);
+  return demoProductsFor(store?.business_type);
 }
 
 export function saveProducts(products: Product[], storeId = DEFAULT_STORE_ID) {
