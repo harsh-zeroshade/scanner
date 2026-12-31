@@ -43,8 +43,14 @@ const ShopContext = createContext<ShopValue | null>(null);
 export function ShopProvider({ children }: { children: ReactNode }) {
   const session = getSession();
   const location = useLocation();
-  const slugMatch = location.pathname.match(/^\/s\/([^/]+)/);
-  const routeSlug = slugMatch ? decodeURIComponent(slugMatch[1]) : '';
+  const RESERVED = ['admin', 'superadmin', 'bucket', 'orders', 'order', 's'];
+  const sMatch = location.pathname.match(/^\/s\/([^/]+)/);
+  const firstSeg = location.pathname.split('/').filter(Boolean)[0] || '';
+  const routeSlug = sMatch
+    ? decodeURIComponent(sMatch[1])
+    : firstSeg && !RESERVED.includes(firstSeg)
+    ? decodeURIComponent(firstSeg)
+    : '';
 
   const [store, setStore] = useState<Store | null>(null);
   const [closedMessage, setClosedMessage] = useState<string | null>(null);
@@ -70,8 +76,11 @@ export function ShopProvider({ children }: { children: ReactNode }) {
 
   const path = useCallback((to: string) => {
     if (!routeSlug) return to;
-    return `/s/${encodeURIComponent(routeSlug)}${to === '/' ? '' : to}`;
-  }, [routeSlug]);
+    const base = location.pathname.startsWith('/s/')
+      ? `/s/${encodeURIComponent(routeSlug)}`
+      : `/${encodeURIComponent(routeSlug)}`;
+    return `${base}${to === '/' ? '' : to}`;
+  }, [routeSlug, location.pathname]);
 
   const applyDemoState = useCallback(() => {
     localDb.ensureDemoStores();

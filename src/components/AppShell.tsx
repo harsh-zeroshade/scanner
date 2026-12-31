@@ -13,7 +13,7 @@ function Skeleton() {
         {[1, 2, 3, 4].map((i) => <div key={i} className="h-8 w-20 animate-pulse rounded-full bg-[var(--brand-light)]" />)}
       </div>
       <div className="h-32 animate-pulse rounded-3xl bg-[var(--brand-light)]" />
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {[1, 2, 3, 4].map((i) => <div key={i} className="h-56 animate-pulse rounded-3xl bg-[var(--brand-light)]" />)}
       </div>
     </div>

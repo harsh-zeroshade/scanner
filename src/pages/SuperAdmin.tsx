@@ -173,7 +173,7 @@ export default function SuperAdmin() {
     try {
       const store = await createStore(demoMode, form);
       setModal(null);
-      setNotice(`Store "${store.name}" created. Store link /s/${store.slug}. Staff passcode ${store.passcode}. Plan valid till ${formatDateShort(store.expires_at)} (${formatMoney(store.price)} collected).`);
+      setNotice(`Store "${store.name}" created. Store link /${store.slug}. Staff passcode ${store.passcode}. Plan valid till ${formatDateShort(store.expires_at)} (${formatMoney(store.price)} collected).`);
       await loadAll(true);
     } catch (err) {
       setFormError((err as Error).message || 'Could not create the store');
@@ -196,7 +196,7 @@ export default function SuperAdmin() {
         notes: form.notes,
       });
       setModal(null);
-      setNotice(`Store "${updated.name}" updated. Link stays /s/${updated.slug}.`);
+      setNotice(`Store "${updated.name}" updated. Link stays /${updated.slug}.`);
       await loadAll(true);
     } catch (err) {
       setFormError((err as Error).message || 'Could not update the store');
@@ -258,7 +258,7 @@ export default function SuperAdmin() {
 
   const copyLink = async (store: Store) => {
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}/s/${store.slug}`);
+      await navigator.clipboard.writeText(`${window.location.origin}/${store.slug}`);
       setCopiedId(store.id);
       setTimeout(() => setCopiedId(null), 2000);
     } catch {
@@ -324,8 +324,7 @@ export default function SuperAdmin() {
           >
             {loggingIn ? 'Checking…' : 'Open owner console'}
           </button>
-          <div className="mt-4 flex items-center justify-between text-[11px] font-bold">
-            <Link to="/" className="text-[var(--brand)]">Back to store app</Link>
+          <div className="mt-4 flex items-center justify-center text-[11px] font-bold">
             <Link to="/admin" className="text-[#8A5A0B]">Store staff login</Link>
           </div>
         </form>
@@ -468,12 +467,12 @@ export default function SuperAdmin() {
 
                   <div className="mt-3 flex flex-wrap items-center gap-2 rounded-2xl bg-[#FBFAF7] px-3 py-2">
                     <span className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--brand-dark)]">
-                      <ExternalLink size={12} /> /s/{store.slug}
+                      <ExternalLink size={12} /> /{store.slug}
                     </span>
                     <button onClick={() => copyLink(store)} className="flex items-center gap-1 rounded-full border border-[#E5E0D5] bg-white px-2.5 py-1 text-[10px] font-bold text-[#3C5A52]">
                       {copiedId === store.id ? <><Check size={11} /> Copied</> : <><Copy size={11} /> Copy link</>}
                     </button>
-                    <a href={`/s/${store.slug}`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#E5E0D5] bg-white px-2.5 py-1 text-[10px] font-bold text-[#3C5A52]">
+                    <a href={`/${store.slug}`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#E5E0D5] bg-white px-2.5 py-1 text-[10px] font-bold text-[#3C5A52]">
                       Open store
                     </a>
                     <span className="ml-auto flex items-center gap-1.5 text-[11px] font-bold text-[#3C5A52]">
@@ -598,7 +597,7 @@ export default function SuperAdmin() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-[16px] font-extrabold text-[#123A32]">Edit store</h2>
-                    <p className="mt-1 text-[11px] font-medium text-[#7C948D]">The store link stays /s/{target.slug} so printed QR codes keep working.</p>
+                    <p className="mt-1 text-[11px] font-medium text-[#7C948D]">The store link stays /{target.slug} so printed QR codes keep working.</p>
                   </div>
                   <button type="button" onClick={() => setModal(null)} aria-label="Close" className="rounded-full bg-[#F1EEE7] p-2 text-[#5F7B72]"><X size={15} /></button>
                 </div>

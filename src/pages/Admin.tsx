@@ -221,8 +221,7 @@ export default function Admin() {
           >
             {loggingIn ? 'Checking…' : 'Sign in'}
           </button>
-          <div className="mt-4 flex items-center justify-between text-[11px] font-bold">
-            <Link to="/" className="text-[var(--brand)]">Back to store</Link>
+          <div className="mt-4 flex items-center justify-center text-[11px] font-bold">
             <Link to="/superadmin" className="text-[#8A5A0B]">Store owner? Open owner console</Link>
           </div>
         </form>
@@ -270,7 +269,7 @@ export default function Admin() {
               <RefreshCw size={13} className={dataLoading ? 'animate-spin' : ''} /> Refresh
             </button>
             <Link
-              to={adminStore ? `/s/${adminStore.slug}` : '/'}
+              to={adminStore ? `/${adminStore.slug}` : '/'}
               className="flex items-center gap-1.5 rounded-full border border-[#E5E0D5] bg-white px-3 py-2 text-[11px] font-bold text-[#3C5A52]"
             >
               <StoreIcon size={13} /> Open store

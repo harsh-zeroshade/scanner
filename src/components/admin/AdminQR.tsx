@@ -9,7 +9,7 @@ export default function AdminQR({ settings, storeSlug }: { settings: Settings | 
 
   const defaultUrl = useMemo(() => {
     if (typeof window === 'undefined') return '/';
-    return window.location.origin + (storeSlug ? `/s/${storeSlug}` : '/');
+    return window.location.origin + (storeSlug ? `/${storeSlug}` : '/');
   }, [storeSlug]);
   const [url, setUrl] = useState(defaultUrl);
   const [dataUrl, setDataUrl] = useState('');

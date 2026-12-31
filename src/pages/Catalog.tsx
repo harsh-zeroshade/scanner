@@ -64,7 +64,7 @@ export default function Catalog() {
     >
       {/* ── Top header ───────────────────────────────────────────── */}
       <div className="bg-gradient-to-b from-[var(--brand-dark)] via-[var(--brand-dark)] to-[#FAF8F4] pb-4">
-        <div className="px-5 pt-3">
+        <div className="px-4 pt-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15 text-white">
@@ -146,7 +146,7 @@ export default function Catalog() {
       </div>
 
       {/* ── Category pills ───────────────────────────────────────── */}
-      <div className="no-scrollbar flex gap-2 overflow-x-auto px-5 pb-1 pt-1">
+      <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 pb-1 pt-1 sm:px-6 lg:px-8">
         {categories.map((c) => (
           <button key={c} onClick={() => { setCategory(c); setShowAll(false); }}
             className={`shrink-0 rounded-full border px-3.5 py-2 text-[11.5px] font-bold transition ${category === c ? 'border-[var(--brand)] bg-[var(--brand)] text-white shadow-md shadow-[var(--brand)]/20' : 'border-[var(--brand-light)] bg-white text-[#5F7B72]'}`}>
@@ -156,8 +156,8 @@ export default function Catalog() {
       </div>
 
       {/* Counter pickup note */}
-      <div className="px-5 pt-4">
-        <div className="rounded-[22px] bg-[var(--brand-dark)] p-4 text-white">
+      <div className="px-4 pt-4 sm:px-6 lg:px-8">
+        <div className="rounded-[22px] bg-[var(--brand-dark)] p-4 text-white sm:p-5">
           <div className="text-[9.5px] font-extrabold tracking-[0.16em] text-[#FFC85A] uppercase">Counter pickup</div>
           <h2 className="mt-1 text-[16px] leading-[21px] font-extrabold">Order from your phone.<br />Pick up at the counter.</h2>
           <p className="mt-1.5 text-[10.5px] leading-[15px] text-white/75">
@@ -177,7 +177,7 @@ export default function Catalog() {
       </div>
 
       {/* ── Section header ───────────────────────────────────────── */}
-      <div className="flex items-center justify-between px-5 pt-5 pb-3">
+      <div className="flex items-center justify-between px-4 pt-5 pb-3 sm:px-6 lg:px-8">
         <div>
           <h2 className="text-[15px] font-extrabold text-[#123A32]">
             {search ? 'Search results' : category === 'All' ? 'All products' : category}
@@ -194,7 +194,7 @@ export default function Catalog() {
       </div>
 
       {actionError && (
-        <div className="mx-5 mb-3 flex items-center justify-between rounded-2xl bg-[#FDECE6] px-3.5 py-2.5 text-[11.5px] font-semibold text-[#C2542C]">
+        <div className="mx-4 mb-3 flex items-center justify-between rounded-2xl bg-[#FDECE6] px-3.5 py-2.5 text-[11.5px] font-semibold text-[#C2542C] sm:mx-6 lg:mx-8">
           {actionError}
           <button onClick={() => setActionError(null)} aria-label="Dismiss"><X size={14} /></button>
         </div>
@@ -202,7 +202,7 @@ export default function Catalog() {
 
       {/* ── Product grid ─────────────────────────────────────────── */}
       {visible.length === 0 ? (
-        <div className="mx-5 mb-6 rounded-[24px] bg-white p-8 text-center">
+        <div className="mx-4 mb-6 rounded-[24px] bg-white p-8 text-center sm:mx-6 lg:mx-8">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--brand-light)]">
             <Search size={22} className="text-[var(--brand)]" />
           </div>
@@ -214,7 +214,7 @@ export default function Catalog() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 px-5 pb-8">
+        <div className="grid grid-cols-2 gap-3 px-4 pb-8 sm:grid-cols-3 sm:gap-4 sm:px-6 lg:grid-cols-4 lg:px-8">
           {visible.map((p) => (
             <ProductCard
               key={p.id}
